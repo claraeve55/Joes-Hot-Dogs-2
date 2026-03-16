@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Joe's Hotdogs Menu</title>
+</head>
+
+<body>
+
+<h1>Joe's Hotdogs</h1>
+<h2>Menu</h2>
+
+<script>
+
+// Create associative array for menu items
+menu = [];
+menu["Hotdog"] = 4.00;
+menu["Fries"] = 3.50;
+menu["Soda"] = 1.50;
+menu["Sauerkraut"] = 1.00;
+
+// Quantity of each item in cart
+cart = [];
+cart["Hotdog"] = 0;
+cart["Fries"] = 0;
+cart["Soda"] = 0;
+cart["Sauerkraut"] = 0;
+
+// Display
+for (item in menu) {
+    document.write(item + " - $" + menu[item] + "<br>");
+}
+
+// Select field
+document.write("<br><select id='menuSelect'>");
+
+for (item in menu) {
+    document.write("<option value='" + menu[item] + "'>" + item + "</option>");
+}
+
+document.write("</select>");
+
+// Add button
+document.write("<br><br><button onclick='addToCart()'>Add to Cart</button>");
+
+// Shopping cart area
+document.write("<br><br><div id='cart'><h3>Shopping Cart</h3></div>");
+
+// Checkout button
+document.write("<br><button onclick='checkout()'>Checkout</button>");
+
+// Update the cart
+function addToCart() {
+
+    // Get selected item name
+    var select = document.getElementById("menuSelect");
+    var item = select.options[select.selectedIndex].text;
+
+    // Increase quantity
+    cart[item]++;
+
+    // Update cart display
+    var cartDiv = document.getElementById("cart");
+    cartDiv.innerHTML = "<h3>Shopping Cart</h3>";
+
+    for (var i in cart) {
+        if (cart[i] > 0) {
+            cartDiv.innerHTML += i + " x " + cart[i] + "<br>";
+        }
+    }
+}
+
+// Checkout function
+function checkout() {
+
+    var message = "Order Summary:\n\n";
+    var total = 0;
+
+    for (var item in cart) {
+        if (cart[item] > 0) {
+
+            var itemTotal = cart[item] * menu[item];
+            total += itemTotal;
+
+            message += item + " x " + cart[item] + 
+                       " = $" + itemTotal.toFixed(2) + "\n";
+        }
+    }
+
+    message += "\nTotal Order Cost: $" + total.toFixed(2);
+
+    alert(message);
+
+    // Reset cart quantities
+    for (var item in cart) {
+        cart[item] = 0;
+    }
+
+    // Clear cart display
+    document.getElementById("cart").innerHTML = "<h3>Shopping Cart</h3>";
+}
+</script>
+
+</body>
+</html>
